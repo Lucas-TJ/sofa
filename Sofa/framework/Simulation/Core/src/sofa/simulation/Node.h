@@ -35,6 +35,8 @@
 namespace sofa::simulation
 {
 
+class SnapshotManager;
+
 /// @name Component containers
 /// @{
 /// Sequence class to hold a list of objects. Public access is only readonly using an interface similar to std::vector (size/[]/begin/end).
@@ -559,6 +561,9 @@ public:
     /// True when the bounding box of this node is given by the user rather than
     /// computed from its objects and children.
     bool bboxIsFixed() const { return m_bboxIsFixed || f_bbox.isSet(); }
+
+    SnapshotManager& getSnapshotManager();
+
 protected:
     bool debug_;
     bool initialized;
@@ -593,6 +598,9 @@ private:
 
     // init all contextObject.
     void initializeContexts();
+
+    std::shared_ptr<SnapshotManager> m_snapshotManager;
+
 protected:
     BaseContext* _context;
 

@@ -62,6 +62,8 @@
 #include <sofa/helper/cast.h>
 #include <sofa/type/hardening.h>
 
+#include <sofa/simulation/SnapshotManager.h>
+
 #include <iostream>
 #include <cstdlib>
 #include <cerrno>
@@ -1876,6 +1878,13 @@ void Node::getLocalObjects( const sofa::core::objectmodel::ClassInfo& class_info
         if (result != nullptr && (tags.empty() || (obj)->getTags().includes(tags)))
             container(result);
     }
+}
+
+SnapshotManager& Node::getSnapshotManager()
+{
+    if (!m_snapshotManager)
+        m_snapshotManager = std::make_shared<SnapshotManager>();
+    return *m_snapshotManager;
 }
 
 #define NODE_DEFINE_SEQUENCE_ACCESSOR( CLASSNAME, FUNCTIONNAME, SEQUENCENAME ) \
