@@ -13,6 +13,7 @@ set(SOURCE_FILES
     TaskDestructorLeak_test.cpp
     SceneCheckRegistry_test.cpp
     Simulation_test.cpp
+    SnapshotManager_test.cpp
     ParallelSparseMatrixProduct_test.cpp
     TaskSchedulerFactory_test.cpp
     TaskSchedulerTestTasks.cpp
